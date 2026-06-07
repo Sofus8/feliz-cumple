@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Feliz Cumpleaños, Mi Amor ✨ | Espacio & Cohetes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 30%, #03071e, #000000);
+            font-family: 'Segoe UI', 'Poppins', 'Montserrat', system-ui, -apple-system, 'Inter', sans-serif;
+            overflow-x: hidden;
+            color: #fffdfa;
+            position: relative;
+            padding: 2rem 1.5rem;
+        }
+
+        /* ----- ANIMACIÓN DE FONDO: ESPACIO, ESTRELLAS, ECUACIONES, COHETES ----- */
+        .space-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            background-image: 
+                radial-gradient(2px 2px at 15% 30%, white, rgba(255,255,255,0.8)),
+                radial-gradient(3px 3px at 75% 45%, #ffe6b0, rgba(255,240,150,0.7)),
+                radial-gradient(1px 1px at 22% 80%, #fff, #fff),
+                radial-gradient(2px 2px at 95% 20%, #fff9cf, rgba(255,250,210,0.9)),
+                radial-gradient(1px 1px at 40% 60%, #fdfdfd, #fff),
+                radial-gradient(3px 2px at 5% 92%, #ffefb9, #ffe6a0),
+                radial-gradient(2px 2px at 68% 12%, #ffffff, #ddd);
+            background-repeat: no-repeat;
+            background-size: 200px 200px, 300px 300px, 150px 150px, 250px 250px, 180px 180px, 220px 220px, 120px 120px;
+            opacity: 0.9;
+            animation: starsGlow 4s infinite alternate, starDrift 60s linear infinite;
+        }
+
+        @keyframes starsGlow {
+            0% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+        @keyframes starDrift {
+            0% { transform: translate(0px, 0px); }
+            100% { transform: translate(15px, -10px); }
+        }
+
+        .stars-second {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(transparent, transparent 40px, rgba(255,245,200,0.15) 40px, rgba(255,240,170,0.05) 45px);
+            pointer-events: none;
+            animation: slowShift 15s linear infinite;
+        }
+        @keyframes slowShift {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 50px; }
+        }
+
+        /* ECUACIONES MATEMÁTICAS flotando */
+        .math-equation {
+            position: absolute;
+            font-size: 1.5rem;
+            font-weight: bold;
+            font-family: 'Courier New', 'Segoe UI Math', monospace;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(3px);
+            padding: 0.2rem 0.5rem;
+            border-radius: 40px;
+            color: #c2f0ff;
+            text-shadow: 0 0 5px #4cc9f0;
+            white-space: nowrap;
+            pointer-events: auto;
+            cursor: default;
+            transition: all 0.3s ease;
+            animation: floatEquation 12s infinite alternate ease-in-out;
+            z-index: 2;
+        }
+        .math-equation:hover {
+            transform: scale(1.2) rotate(4deg);
+            color: #ffe484;
+            text-shadow: 0 0 12px #ffb347;
+            background: rgba(0,0,0,0.6);
+            transition: transform 0.2s cubic-bezier(0.2, 1.2, 0.8, 1);
+        }
+
+        @keyframes floatEquation {
+            0% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            100% { transform: translateY(-25px) translateX(15px) rotate(3deg); }
+        }
+
+        /* COHETES (2) */
+        .rocket {
+            position: absolute;
+            font-size: 3.6rem;
+            filter: drop-shadow(0 0 6px #f8c630);
+            pointer-events: auto;
+            cursor: pointer;
+            transition: all 0.25s ease-out;
+            z-index: 3;
+            animation: rocketFly 7s infinite alternate ease-in-out;
+        }
+        .rocket:hover {
+            transform: scale(1.3) rotate(12deg) translateY(-10px);
+            filter: drop-shadow(0 0 15px #ff914d);
+            animation-play-state: paused;
+        }
+        .rocket1 {
+            top: 12%;
+            left: 5%;
+            animation-duration: 8s;
+        }
+        .rocket2 {
+            bottom: 15%;
+            right: 3%;
+            animation-duration: 10s;
+            animation-direction: alternate-reverse;
+        }
+        @keyframes rocketFly {
+            0% { transform: translate(0, 0) rotate(-5deg); }
+            100% { transform: translate(25px, -20px) rotate(8deg); }
+        }
+
+        @media (max-width: 700px) {
+            .rocket { font-size: 2.8rem; }
+            .math-equation { font-size: 1rem; white-space: nowrap; }
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            backdrop-filter: blur(2px);
+        }
+
+        .card {
+            background: rgba(10, 20, 40, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 1.6rem 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,215,150,0.5);
+            box-shadow: 0 25px 40px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.1);
+            transition: transform 0.2s;
+        }
+
+        .principal {
+            text-align: center;
+        }
+        .photo-area {
+            margin: 1.5rem 0;
+            display: flex;
+            justify-content: center;
+        }
+        .photo-area img {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 32px;
+            border: 3px solid #f9c975;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        .message-text {
+            font-size: 1.4rem;
+            line-height: 1.4;
+            background: rgba(0,0,0,0.4);
+            padding: 1rem;
+            border-radius: 32px;
+            margin: 1rem 0;
+            font-weight: 500;
+        }
+
+        h2 {
+            font-family: 'Poppins', cursive;
+            letter-spacing: 1px;
+            font-weight: 600;
+            border-left: 5px solid #ffb347;
+            padding-left: 18px;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #ffd6a5, #ffb347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 8px rgba(0,0,0,0.5);
+        }
+
+        /* Secciones bloqueadas */
+        .locked-section {
+            transition: all 0.3s;
+        }
+        .lock-overlay {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 1.8rem;
+            background: rgba(0,0,0,0.6);
+            border-radius: 36px;
+            text-align: center;
+        }
+        .lock-icon {
+            font-size: 3rem;
+            filter: drop-shadow(0 0 6px gold);
+        }
+        .countdown-timer {
+            font-family: monospace;
+            font-size: 1.3rem;
+            background: #00000066;
+            padding: 6px 14px;
+            border-radius: 50px;
+        }
+        .unlock-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+        .unlock-content img {
+            max-width: 280px;
+            border-radius: 24px;
+            border: 2px solid #ffc857;
+            width: 100%;
+            height: auto;
+        }
+        .unlock-content p {
+            font-size: 1.2rem;
+            background: #00000055;
+            padding: 12px;
+            border-radius: 28px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            .card { padding: 1.2rem; }
+            .message-text { font-size: 1.1rem; }
+            .photo-area img { width: 160px; height: 160px; }
+        }
+        .rocket, .math-equation {
+            cursor: pointer;
+        }
+        small.help {
+            display: block;
+            margin-top: 8px;
+            opacity: 0.7;
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="space-bg">
+    <div class="stars"></div>
+    <div class="stars-second"></div>
+    <!-- 2 COHETES -->
+    <div class="rocket rocket1">🚀</div>
+    <div class="rocket rocket2">🛸✨</div>
+    <!-- ECUACIONES MATEMÁTICAS -->
+    <div class="math-equation" style="top: 18%; left: 70%;">E = mc²</div>
+    <div class="math-equation" style="top: 45%; left: 12%;">∫ e^x dx</div>
+    <div class="math-equation" style="bottom: 25%; left: 80%;">∂u/∂t = α ∇²u</div>
+    <div class="math-equation" style="top: 70%; left: 20%;">∑_{n=1}^{∞} 1/n² = π²/6</div>
+    <div class="math-equation" style="top: 8%; left: 25%;">x² + y² = r²</div>
+    <div class="math-equation" style="bottom: 12%; left: 45%;">φ = (1+√5)/2</div>
+    <div class="math-equation" style="top: 60%; left: 88%;">∇ × B = μ₀J</div>
+</div>
+
+<div class="main-container">
+    <!-- SECCIÓN PRINCIPAL: TEXTO Y FOTO (EDITABLES DIRECTAMENTE EN EL CÓDIGO) -->
+    <div class="card principal">
+        <h1>🎂 ¡Feliz Cumpleaños, Mi Amor! 🎂</h1>
+        <p style="margin-top: 8px;">Aunque la distancia nos separe, el universo entero celebra tu vida. ✨</p>
+        
+        <div class="photo-area">
+            <!-- ⬇️ CAMBIA AQUÍ LA URL DE LA FOTO PRINCIPAL (puede ser ruta local como "img/36311.jpg") -->
+            <img id="mainPhoto" src="img/36311.jpg" alt="Foto especial">
+        </div>
+        <div class="message-text" id="mainMessage">
+            <!-- ⬇️ ESCRIBE AQUÍ TU MENSAJE PERSONAL PARA ÉL -->
+            🌟 Feliz cumpleaños amor mío, no tienes idea alguna de cuánto te amo, de lo feliz que me haces y de lo mucho que te extraño, te mereces días y noches felices, y haré todo en mi mano para poder ver esa sonrisa el resto de mi vida, te admiro como no tienes una idea y mientras mas te conozco, más me enamoro y más quiero saber de ti, eres el ser más enigmático, interesante y único y no debes dejar que nada ni nadie apaguen ese incendio dentro de tu corazón, ya que calienta a quienes te rodean para poder seguir intentando y no rendirse como tú siempre haces
+        </div>
+    </div>
+
+    <!-- SECCIÓN BLOQUEADA 1: se desbloqueará en 12 HORAS -->
+    <div class="card locked-section" id="lockedSection1">
+        <h2>🔮 Sorpresa en 6 horas 🌙</h2>
+        <div id="section1Content"></div>
+    </div>
+
+    <!-- SECCIÓN BLOQUEADA 2: se desbloqueará en 28 HORAS -->
+    <div class="card locked-section" id="lockedSection2">
+        <h2>✨ Misterio en 24 horas ✨</h2>
+        <div id="section2Content"></div>
+    </div>
+    <footer>🚀 Con amor desde el espacio profundo — para ti, hoy y siempre.</footer>
+</div>
+
+<script>
+    // ============================================================
+    //  PERSONALIZA AQUÍ LOS MENSAJES E IMÁGENES DE LAS SORPRESAS
+    //  (usa rutas locales o URLs externas)
+    // ============================================================
+    
+    // ----- SORPRESA 1: se desbloquea después de 12 horas -----
+    const sorpresa1 = {
+        text: "Aunque no lo creas, siempre has sido la persona más valiente que conozco, jamás olvides lo mucho que vales y lo especial que eres, en esta nueva década que cumples, jamás olvides tu esfuerzo u lo que has hecho para estar donde estás, te amo mucho mi cielo, tú puedes con lo que sea que te propongas :3",
+        imgUrl: "img/barbie.jpg"   // ← Cambia por tu ruta local, ej: "img/12horas.jpg"
+    };
+    
+    // ----- SORPRESA 2: se desbloquea después de 28 horas -----
+    const sorpresa2 = {
+        text:"Gracias por dejarme acompañarte desde hace tanto tiempo, me has llenado de vida con ese brillo que siempre te caracteriza, te deseo un muy feliz cumpleaños mi amorcito precioso y ojalá y este regalo te guste tanto como a mí me gustó hacerlo por la persona que se merece todo en este universo, de vuelta en la ciudad te esperan muchas más sorpresas, besitooooos <3 ",
+        imgUrl: "img/adonay.jpg"   // ← Cambia por tu ruta local, ej: "img/28horas.jpg"
+    };
+    
+    // ========== NO TOCAR EL CÓDIGO DE ABAJO (sistema de desbloqueo por horas) ==========
+    
+    // Guarda la fecha y hora exacta de la primera visita (timestamp completo)
+    function getBirthdayTimestamp() {
+        const stored = localStorage.getItem('birthday_timestamp');
+        if (stored) {
+            return new Date(stored);
+        } else {
+            const now = new Date();
+            localStorage.setItem('birthday_timestamp', now.toISOString());
+            return now;
+        }
+    }
+
+    const birthdayMoment = getBirthdayTimestamp(); // Momento exacto en que se abrió la página por primera vez
+
+    // Horas de desbloqueo (desde el momento del cumpleaños)
+    const UNLOCK_HOURS_1 = 6;
+    const UNLOCK_HOURS_2 = 24;
+
+    // Calcula horas transcurridas desde el cumpleaños (en horas decimales)
+    function hoursSinceBirthday() {
+        const now = new Date();
+        const diffMs = now - birthdayMoment;
+        return diffMs / (1000 * 60 * 60);
+    }
+
+    // Devuelve el tiempo restante como string legible para una hora objetivo
+    function getTimeRemaining(targetHours) {
+        const hoursElapsed = hoursSinceBirthday();
+        if (hoursElapsed >= targetHours) return "🎉 ¡Ya disponible! 🎉";
+        const hoursLeft = targetHours - hoursElapsed;
+        const totalMinutes = Math.floor(hoursLeft * 60);
+        const hrs = Math.floor(totalMinutes / 60);
+        const mins = totalMinutes % 60;
+        if (hoursLeft > 48) return `${Math.floor(hoursLeft)} horas (${Math.floor(hoursLeft/24)} días)`;
+        return `${hrs} horas y ${mins} minutos`;
+    }
+
+    // Actualiza el estado de los dos bloques
+    function updateLocks() {
+        const hoursElapsed = hoursSinceBirthday();
+        const section1Div = document.getElementById('section1Content');
+        const section2Div = document.getElementById('section2Content');
+        
+        // Bloque 1 (12 horas)
+        if (hoursElapsed >= UNLOCK_HOURS_1) {
+            section1Div.innerHTML = `
+                <div class="unlock-content">
+                    <img src="${sorpresa1.imgUrl}" alt="Sorpresa 12h" onerror="this.src='https://picsum.photos/id/64/400/300'">
+                    <p>✨ ${sorpresa1.text} ✨</p>
+                    <small style="opacity:0.8;">🔓 Desbloqueado — 6 horas después de tu cumpleaños 💫</small>
+                </div>
+            `;
+        } else {
+            const remaining = getTimeRemaining(UNLOCK_HOURS_1);
+            section1Div.innerHTML = `
+                <div class="lock-overlay">
+                    <div class="lock-icon">🔒⏳</div>
+                    <p><strong>⏰ Sorpresa aún bloqueada</strong><br>Se desbloqueará en <strong>6 horas </strong> desde el inicio de tu cumpleaños.</p>
+                    <div class="countdown-timer">🕒 ${remaining}</div>
+                    <small>Vuelve en unas horas, la espera vale la pena ❤️</small>
+                </div>
+            `;
+        }
+
+        // Bloque 2 (28 horas)
+        if (hoursElapsed >= UNLOCK_HOURS_2) {
+            section2Div.innerHTML = `
+                <div class="unlock-content">
+                    <img src="${sorpresa2.imgUrl}" alt="Sorpresa 28h" onerror="this.src='https://picsum.photos/id/119/400/300'">
+                    <p>🌟 ${sorpresa2.text} 🌟</p>
+                    <small style="opacity:0.8;">🔓 Segundo mensaje secreto — 24 horas después 💖</small>
+                </div>
+            `;
+        } else {
+            const remaining2 = getTimeRemaining(UNLOCK_HOURS_2);
+            let msgExtra = (hoursElapsed >= UNLOCK_HOURS_1) ? "Ya desbloqueaste la primera, falta esta" : "Aún falta para ambas sorpresas";
+            section2Div.innerHTML = `
+                <div class="lock-overlay">
+                    <div class="lock-icon">🔒🌌</div>
+                    <p><strong>🌙 Contenido secreto</strong><br>Se desbloqueará en <strong>24 horas</strong> desde tu cumpleaños.<br>${msgExtra}</p>
+                    <div class="countdown-timer">⏰ ${remaining2}</div>
+                    <small>Un poquito más de paciencia, lo prometido es deuda 🎇</small>
+                </div>
+            `;
+        }
+    }
+
+    // Actualizar cada minuto para que la cuenta regresiva se refresque
+    function startCountdownRefresh() {
+        updateLocks();
+        setInterval(() => {
+            updateLocks();
+        }, 60000);
+    }
+
+    // Al cargar la página, inicializar todo
+    window.addEventListener('load', () => {
+        updateLocks();
+        startCountdownRefresh();
+    });
+
+    // Efectos táctiles para móviles (hover simulado)
+    const rockets = document.querySelectorAll('.rocket');
+    rockets.forEach(rocket => {
+        rocket.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            rocket.style.transform = 'scale(1.25) rotate(12deg) translateY(-8px)';
+            setTimeout(() => {
+                rocket.style.transform = '';
+            }, 300);
+        });
+    });
+    const equations = document.querySelectorAll('.math-equation');
+    equations.forEach(eq => {
+        eq.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            eq.style.transform = 'scale(1.2) rotate(4deg)';
+            setTimeout(() => {
+                eq.style.transform = '';
+            }, 200);
+        });
+    });
+    
+    // Movimiento sutil de estrellas con el mouse
+    document.body.addEventListener('mousemove', function(e) {
+        const starsBg = document.querySelector('.stars');
+        if (starsBg) {
+            let xMove = (e.clientX / window.innerWidth) * 8;
+            let yMove = (e.clientY / window.innerHeight) * 8;
+            starsBg.style.transform = `translate(${xMove}px, ${yMove}px)`;
+        }
+    });
+</script>
+</body>
+</html>
